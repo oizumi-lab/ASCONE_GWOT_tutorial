@@ -3,8 +3,7 @@
 このリポジトリは、ASCONE のチュートリアルで使うノートブックとデータです。
 
 **Gromov-Wasserstein 最適輸送 (GWOT)** という手法を使って、2人の人が持つ「色の似ている・似ていない」の
-構造を比べます。データは、11人の実験参加者が 93 色のすべての色のペアについて、
-似ている度合いを 8 段階で評価したものです。
+構造を比べます。
 
 GWOT や Python が初めての方でも、ノートブックの説明を読みながら上から順に実行していけば
 進められるようになっています。
@@ -14,7 +13,22 @@ GWOT や Python が初めての方でも、ノートブックの説明を読み�
 | 場所 | 内容 |
 | --- | --- |
 | `scripts/common_tutorial1_GWOT_color.ipynb` | チュートリアル本体のノートブック |
-| `data/color_data/` | 色の類似度データ (11人分) と色のラベル |
+| `data/color_data/` | 解析するデータ (下の「データについて」を参照) |
+
+## データについて
+
+11人の実験参加者 (P01〜P11) が、93 色のすべての色のペアについて、2つの色がどれくらい似ているかを
+8 段階 (0: 非常に似ている 〜 7: まったく似ていない) で評価したデータです。
+データは冨樫悠さんが取得したもので、実験と解析の詳細は[論文 (bioRxiv)](https://www.biorxiv.org/content/10.64898/2026.02.13.705699v1)にあります。
+
+| ファイル (`data/color_data/` 以下) | 内容 |
+| --- | --- |
+| `raw_dissimilarity/P01_RDM.npy` 〜 `P11_RDM.npy` | 参加者ごとの評価値。93 x 93 の行列で、(i, j) 成分が i 番目の色と j 番目の色のペアの評価値です。 |
+| `color_label/new_color_order.npy` | 93 色のカラーコード (`#E088A1` など)。行列の行・列の並び順に対応します。 |
+| `embedding/P01_embedding_5dim.npy` 〜 `P11_embedding_5dim.npy` | 論文の解析で使われた、各色を 5 次元空間の点として表した座標 (93 x 5 の行列)。上の評価値から多次元尺度構成法 (MDS) で求めたものです。 |
+
+ノートブックでは、P02 と P03 の2人のデータを使います。
+色の座標は、評価値からノートブックの中で計算する (3 次元) か、上の 5 次元の座標を読み込むかを選べます。
 
 ## 実行方法
 
@@ -32,9 +46,13 @@ Google Colab を使えば、自分の PC に何もインストールせずにブ
 
 **2回目以降**
 
-Google Drive で `マイドライブ/ASCONE_GWOT_tutorial/scripts/common_tutorial1_GWOT_color.ipynb` を Google Colab で開いてください。
+Google Drive で `マイドライブ/ASCONE_GWOT_tutorial/scripts/common_tutorial1_GWOT_color.ipynb` を
+Google Colab で開いてください (ファイルを右クリック →「アプリで開く」→「Google Colaboratory」)。
 こちらのノートブックは、編集した内容がそのまま Google Drive に保存されます。
 (初回にリンクから開いたノートブックは、編集しても自動では保存されません。)
+
+フォルダの中身は、一度作られたあとは自動では更新されません。配布内容が更新されたときは、
+マイドライブの `ASCONE_GWOT_tutorial` フォルダの名前を変えてから、初回の手順をやり直してください。
 
 ### 自分の PC (ローカル環境) で実行する
 
@@ -59,5 +77,4 @@ VS Code を使う場合は、カーネルとして `.venv` を選択してくだ
 
 ## 参考
 
-- データと解析の詳細: [論文 (bioRxiv)](https://www.biorxiv.org/content/10.64898/2026.02.13.705699v1)
 - 最適輸送のライブラリ: [POT: Python Optimal Transport](https://pythonot.github.io/)
