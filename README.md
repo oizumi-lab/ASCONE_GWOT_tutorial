@@ -59,21 +59,14 @@ Google Colab で開いてください (ファイルを右クリック →「ア�
 自分の PC で実行する場合は、事前に Python の環境構築が必要です。
 Python 環境の構築に慣れていない方は、Google Colab の利用をおすすめします。
 
-このリポジトリでは [pyenv](https://github.com/pyenv/pyenv) (Python のバージョン管理) と
-[Poetry](https://python-poetry.org/) (ライブラリの管理) を使います。
-ライブラリのバージョンは Google Colab と同じものに揃えてあります。
+このリポジトリは [Poetry](https://python-poetry.org/) を使って環境構築をしていますが、
+ご自身の慣れた方法 (Anaconda など) で環境構築していただいて問題ありません。
+必要なライブラリは `pyproject.toml` を参照してください
+(バージョンは Google Colab に合わせてありますが、厳密に同じである必要はありません)。
+最適輸送のライブラリ POT は `pip install pot` でインストールできます。
 
-```bash
-git clone https://github.com/oizumi-lab/ASCONE_GWOT_tutorial.git
-cd ASCONE_GWOT_tutorial
-pyenv install 3.13.13       # Colab と同じ Python 3.13 をインストール
-poetry env use "$(pyenv which python)"
-poetry install              # 必要なライブラリをインストール
-poetry run jupyter lab      # Jupyter を起動してノートブックを開く
-```
-
+環境ができたら、このリポジトリをダウンロード (`git clone`) し、`scripts/` にあるノートブックを開いて実行してください。
 データはリポジトリ内の `data/` から自動で読み込まれます。
-VS Code を使う場合は、カーネルとして `.venv` を選択してください。
 
 ## 参考
 
