@@ -21,10 +21,20 @@ GWOT や Python が初めての方でも、ノートブックの説明を読み�
 ### おすすめ: Google Colab で実行する
 
 Google Colab を使えば、自分の PC に何もインストールせずにブラウザだけで実行できます。
+ノートブックとデータは、自分の Google Drive の **マイドライブ直下の `ASCONE_GWOT_tutorial` フォルダ** に置いて使います。
+
+**初回**
 
 1. 次のリンクからノートブックを Google Colab で開きます。
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oizumi-lab/ASCONE_GWOT_tutorial/blob/main/scripts/common_tutorial1_GWOT_color.ipynb)
-2. 上のセルから順に実行します。必要なライブラリのインストールとデータのダウンロードは、ノートブックが自動で行います。
+2. 上のセルから順に実行します。途中で Google Drive へのアクセスの許可を求められるので、許可してください。
+3. マイドライブの直下に `ASCONE_GWOT_tutorial` フォルダが自動で作られ、ノートブックとデータが入ります。
+
+**2回目以降**
+
+Google Drive で `マイドライブ/ASCONE_GWOT_tutorial/scripts/common_tutorial1_GWOT_color.ipynb` を Google Colab で開いてください。
+こちらのノートブックは、編集した内容がそのまま Google Drive に保存されます。
+(初回にリンクから開いたノートブックは、編集しても自動では保存されません。)
 
 ### 自分の PC (ローカル環境) で実行する
 
